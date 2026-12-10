@@ -1,0 +1,304 @@
+/* ============================================================
+   Vigía · design tokens
+   Generado desde el archivo de Figma "Vigia - app".
+   Reglas de uso completas: design.md
+
+   Tres capas, igual que en Figma:
+     1. Brand   — paletas primitivas. No se usan en componentes.
+     2. Alias   — roles semánticos. No se usan en componentes.
+     3. Mapped  — tokens de uso. SOLO ESTOS se usan en componentes.
+
+   Tema único oscuro. Un tema claro redefiniría solo la capa Mapped.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- 1. Brand (primitivas) ---------- */
+  /* Teal */
+  --teal-950: #061411; --teal-900: #0d2922; --teal-800: #195245; --teal-700: #267b67; --teal-600: #32a48a; --teal-500: #3fcdac; --teal-400: #65d7bd; --teal-300: #8ce1cd; --teal-200: #b2ebde; --teal-100: #d9f5ee; --teal-50: #ecfaf7;
+  /* Neutral */
+  --grey-cool-950: #0d0d0d; --grey-cool-900: #1a191b; --grey-cool-800: #343236; --grey-cool-700: #4e4c51; --grey-cool-600: #68656c; --grey-cool-500: #817e87; --grey-cool-400: #9b989f; --grey-cool-300: #b4b2b7; --grey-cool-200: #cdcbcf; --grey-cool-100: #e6e5e7; --grey-cool-50: #f3f3f3;
+  /* Green */
+  --green-950: #0b1506; --green-900: #172a0b; --green-800: #2e5417; --green-700: #457e22; --green-600: #5ca82d; --green-500: #73d238; --green-400: #8fdb60; --green-300: #abe488; --green-200: #c7edb0; --green-100: #e3f6d7; --green-50: #f1fbec;
+  /* Red */
+  --red-950: #150707; --red-900: #290d0d; --red-800: #521b1b; --red-700: #7c2828; --red-600: #a53636; --red-500: #ce4343; --red-400: #d86969; --red-300: #e28e8e; --red-200: #ebb4b4; --red-100: #f5d9d9; --red-50: #fbeded;
+  /* Amber */
+  --amber-950: #161005; --amber-900: #2d2009; --amber-800: #5a4112; --amber-700: #87611c; --amber-600: #b38225; --amber-500: #e0a22e; --amber-400: #e6b558; --amber-300: #edc782; --amber-200: #f3daab; --amber-100: #f9ecd5; --amber-50: #fcf6eb;
+  /* Blue */
+  --blue-950: #010b17; --blue-900: #03162f; --blue-800: #062c5e; --blue-700: #09418c; --blue-600: #0c57bb; --blue-500: #0f6dea; --blue-400: #3f8aee; --blue-300: #6fa7f2; --blue-200: #9fc5f7; --blue-100: #cfe2fb; --blue-50: #e7f1fd;
+  --black: #000000;
+  --white: #ffffff;
+  --purple-400: #8666e8; /* solo para Chart/series-4 */
+
+  /* ---------- 2. Alias (roles) ---------- */
+  --primary-950: var(--teal-950); --primary-900: var(--teal-900); --primary-800: var(--teal-800); --primary-700: var(--teal-700); --primary-600: var(--teal-600); --primary-500: var(--teal-500); --primary-400: var(--teal-400); --primary-300: var(--teal-300); --primary-200: var(--teal-200); --primary-100: var(--teal-100); --primary-50: var(--teal-50);
+  --neutral-950: var(--grey-cool-950); --neutral-900: var(--grey-cool-900); --neutral-800: var(--grey-cool-800); --neutral-700: var(--grey-cool-700); --neutral-600: var(--grey-cool-600); --neutral-500: var(--grey-cool-500); --neutral-400: var(--grey-cool-400); --neutral-300: var(--grey-cool-300); --neutral-200: var(--grey-cool-200); --neutral-100: var(--grey-cool-100); --neutral-50: var(--grey-cool-50);
+  --success-950: var(--green-950); --success-900: var(--green-900); --success-800: var(--green-800); --success-700: var(--green-700); --success-600: var(--green-600); --success-500: var(--green-500); --success-400: var(--green-400); --success-300: var(--green-300); --success-200: var(--green-200); --success-100: var(--green-100); --success-50: var(--green-50);
+  --error-950: var(--red-950); --error-900: var(--red-900); --error-800: var(--red-800); --error-700: var(--red-700); --error-600: var(--red-600); --error-500: var(--red-500); --error-400: var(--red-400); --error-300: var(--red-300); --error-200: var(--red-200); --error-100: var(--red-100); --error-50: var(--red-50);
+  --warning-950: var(--amber-950); --warning-900: var(--amber-900); --warning-800: var(--amber-800); --warning-700: var(--amber-700); --warning-600: var(--amber-600); --warning-500: var(--amber-500); --warning-400: var(--amber-400); --warning-300: var(--amber-300); --warning-200: var(--amber-200); --warning-100: var(--amber-100); --warning-50: var(--amber-50);
+  --information-950: var(--blue-950); --information-900: var(--blue-900); --information-800: var(--blue-800); --information-700: var(--blue-700); --information-600: var(--blue-600); --information-500: var(--blue-500); --information-400: var(--blue-400); --information-300: var(--blue-300); --information-200: var(--blue-200); --information-100: var(--blue-100); --information-50: var(--blue-50);
+
+  /* ---------- 3. Mapped (uso) ---------- */
+
+  /* Superficies */
+  --surface-page: var(--neutral-900);
+  --surface-page-secondary: var(--neutral-950);
+  --surface-default: var(--neutral-800);
+  --surface-default-hover: var(--neutral-700);
+  --surface-secondary: var(--neutral-900);
+  --surface-inverse: var(--neutral-100);
+  --surface-disabled-default: var(--neutral-700);
+  --surface-primary-default: var(--primary-400);
+  --surface-primary-default-hover: var(--primary-300);
+  --surface-primary-default-subtle: var(--primary-800);
+  --surface-primary-default-subtle-hover: var(--primary-700);
+  --surface-error-default: var(--error-400);
+  --surface-error-default-hover: var(--error-300);
+  --surface-error-default-subtle: var(--error-800);
+  --surface-error-default-subtle-hover: var(--error-700);
+  --surface-success-default: var(--success-400);
+  --surface-success-default-hover: var(--success-300);
+  --surface-success-default-subtle: var(--success-800);
+  --surface-success-default-subtle-hover: var(--success-700);
+  --surface-warning-default: var(--warning-400);
+  --surface-warning-default-hover: var(--warning-300);
+  --surface-warning-default-subtle: var(--warning-800);
+  --surface-warning-default-subtle-hover: var(--warning-700);
+  --surface-information-default: var(--information-400);
+  --surface-information-default-hover: var(--information-300);
+  --surface-information-default-subtle: var(--information-800);
+  --surface-information-default-subtle-hover: var(--information-700);
+  --surface-overlay: rgb(13 13 13 / 60%);
+
+  /* Cristal: capas translúcidas sobre la luz de fondo (design.md 18) */
+  --surface-glass: color-mix(in srgb, color-mix(in srgb, var(--neutral-800) 46%, var(--neutral-900)) 66%, transparent);         /* paneles y tarjetas */
+  --surface-glass-hover: color-mix(in srgb, color-mix(in srgb, var(--neutral-700) 40%, var(--neutral-900)) 78%, transparent);
+  --surface-tile: color-mix(in srgb, var(--neutral-600) 14%, transparent);          /* piezas dentro de un panel */
+  --surface-tile-hover: color-mix(in srgb, var(--neutral-600) 17%, transparent);
+  --surface-well: color-mix(in srgb, var(--neutral-950) 60%, transparent);          /* campos: hundidos */
+  --surface-float: color-mix(in srgb, var(--neutral-800) 95%, transparent);         /* menús y avisos, con desenfoque */
+  --surface-panel: color-mix(in srgb, var(--neutral-900) 88%, transparent);         /* ventanas, con desenfoque */
+  --surface-primary-tint: color-mix(in srgb, var(--primary-500) 7%, transparent);
+  --surface-error-tint: color-mix(in srgb, var(--error-500) 16%, transparent);
+  --surface-warning-tint: color-mix(in srgb, var(--warning-500) 13%, transparent);
+  --surface-information-tint: color-mix(in srgb, var(--information-400) 15%, transparent);
+
+  /* Texto */
+  --text-default-heading: var(--neutral-100);
+  --text-default-body: var(--neutral-200);
+  --text-default-caption: var(--neutral-300);
+  --text-default-placeholder: var(--neutral-400);
+  --text-disabled-default: var(--neutral-400);
+  --text-disabled-on-color: var(--neutral-200);
+  --text-inverse-body: var(--neutral-950);
+  --text-primary-default: var(--primary-500);
+  --text-primary-default-hover: var(--primary-300);
+  --text-primary-on-color: var(--neutral-950);
+  --text-primary-on-color-hover: var(--neutral-900);
+  /* Corregidos: los valores de Figma (success/warning 600, information 400) */
+  /* no llegan a 4,5:1 sobre --surface-default. Ver design.md 3.5 y 16. */
+  --text-success-default: var(--success-500);
+  --text-success-default-hover: var(--success-400);
+  --text-warning-default: var(--warning-500);
+  --text-warning-default-hover: var(--warning-400);
+  --text-information-default: var(--information-300);
+  --text-information-default-hover: var(--information-200);
+  --text-error-default: var(--error-200);
+  --text-error-default-hover: var(--error-100);
+  --text-error-on-color: var(--error-950);
+  --text-error-on-color-hover: var(--error-900);
+  --text-success-on-color: var(--success-950);
+  --text-success-on-color-hover: var(--success-900);
+  --text-warning-on-color: var(--warning-950);
+  --text-warning-on-color-hover: var(--warning-900);
+  --text-information-on-color: var(--information-950);
+  --text-information-on-color-hover: var(--information-900);
+  --text-on-color-heading: var(--neutral-950);
+  --text-on-color-body: var(--neutral-900);
+  --text-on-color-caption: var(--neutral-900);
+
+  /* Iconos */
+  --icon-default-heading: var(--neutral-200);
+  --icon-default-body: var(--neutral-400);
+  --icon-default-caption: var(--neutral-500);
+  --icon-default-placeholder: var(--neutral-300);
+  --icon-disabled-default: var(--neutral-400);
+  --icon-disabled-on-color: var(--neutral-200);
+  --icon-primary-default: var(--primary-500);
+  --icon-primary-default-hover: var(--primary-300);
+  --icon-error-default: var(--error-400);
+  --icon-error-default-hover: var(--error-300);
+  --icon-error-on-subtle: var(--error-400);  /* sobre una superficie *-subtle */
+  --icon-error-on-color: var(--error-950);
+  --icon-success-default: var(--success-400);
+  --icon-success-default-hover: var(--success-300);
+  --icon-success-on-subtle: var(--success-400);  /* sobre una superficie *-subtle */
+  --icon-success-on-color: var(--success-950);
+  --icon-warning-default: var(--warning-400);
+  --icon-warning-default-hover: var(--warning-300);
+  --icon-warning-on-subtle: var(--warning-400);  /* sobre una superficie *-subtle */
+  --icon-warning-on-color: var(--warning-950);
+  --icon-information-default: var(--information-400);
+  --icon-information-default-hover: var(--information-300);
+  --icon-information-on-subtle: var(--information-400);  /* sobre una superficie *-subtle */
+  --icon-information-on-color: var(--information-950);
+
+  /* Bordes */
+  --border-default: var(--neutral-500);
+  --border-default-subtle: var(--neutral-700);  /* decorativo: NO vale como borde de control */
+  --border-glass: color-mix(in srgb, var(--neutral-50) 10%, transparent);           /* decorativo: filo de los paneles */
+  --border-glass-strong: color-mix(in srgb, var(--neutral-50) 22%, transparent);    /* decorativo: filo al pasar el cursor */
+  --border-disabled-default: var(--neutral-600);
+  --border-on-color: var(--white);
+  --border-primary-default: var(--primary-500);
+  --border-primary-default-hover: var(--primary-400);
+  --border-primary-default-subtle: var(--primary-700);
+  --border-primary-focus: var(--primary-500);
+  --border-error-default: var(--error-500);
+  --border-error-default-hover: var(--error-400);
+  --border-error-default-subtle: var(--error-700);
+  --border-error-focus: var(--error-500);
+  --border-success-default: var(--success-500);
+  --border-success-default-hover: var(--success-400);
+  --border-success-default-subtle: var(--success-700);
+  --border-success-focus: var(--success-500);
+  --border-warning-default: var(--warning-500);
+  --border-warning-default-hover: var(--warning-400);
+  --border-warning-default-subtle: var(--warning-700);
+  --border-warning-focus: var(--warning-500);
+  --border-information-default: var(--information-500);
+  --border-information-default-hover: var(--information-400);
+  --border-information-default-subtle: var(--information-700);
+  --border-information-focus: var(--information-500);
+
+  /* Degradados y luz */
+  --gradient-primary: linear-gradient(180deg, var(--primary-300), var(--primary-400) 45%, var(--primary-500));
+  --gradient-primary-hover: linear-gradient(180deg, var(--primary-200), var(--primary-300) 45%, var(--primary-400));
+  --gradient-today: linear-gradient(180deg, var(--primary-400), var(--primary-500) 30px, var(--primary-800) 52px, var(--primary-900) 68px);
+  --gradient-urgent: linear-gradient(100deg, color-mix(in srgb, var(--error-800) 92%, transparent), color-mix(in srgb, var(--error-800) 46%, transparent) 60%, color-mix(in srgb, var(--error-900) 40%, transparent));
+  --gradient-glass: linear-gradient(160deg, color-mix(in srgb, var(--neutral-50) 4%, transparent), transparent 42%);   /* reflejo sobre el cristal */
+  --pattern-hatch: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--neutral-600) 20%, transparent) 0 1px, transparent 1px 7px);
+  --light-primary: color-mix(in srgb, var(--primary-600) 27%, transparent);
+  --light-primary-soft: color-mix(in srgb, var(--primary-600) 32%, transparent);
+  --light-error: color-mix(in srgb, var(--error-600) 40%, transparent);
+  --light-beam: color-mix(in srgb, var(--primary-300) 6%, transparent);
+
+  /* Gráficas */
+  --chart-series-1: var(--teal-400);
+  --chart-series-2: var(--amber-400);
+  --chart-series-3: var(--blue-400);
+  --chart-series-4: var(--purple-400);
+  --chart-series-5: var(--red-400);
+  --chart-series-6: var(--neutral-400);
+  --chart-grid: var(--border-default-subtle);
+  --chart-axis: var(--text-default-caption);
+  --chart-area-opacity: 0.16;
+
+  /* Espaciado de componentes */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  /* Espaciado de secciones (layout, no componentes) */
+  --section-spacing-sm: 32px;
+  --section-spacing-md: 56px;
+  --section-spacing-lg: 72px;
+  --section-spacing-xl: 128px;
+
+  /* Radios y bordes */
+  --radius-none: 0px;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;   /* campos, casillas y piezas dentro de un panel */
+  --radius-3xl: 24px;   /* paneles, ventanas y menú */
+  --radius-round: 999px;
+  --border-width-none: 0px;
+  --border-width-xs: 1px;
+  --border-width-sm: 2px;
+  --border-width-md: 4px;
+  --border-width-lg: 8px;
+
+  /* Tamaños */
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-size-xl: 32px;
+  --control-height-sm: 32px;
+  --control-height-md: 40px;
+  --control-height-lg: 48px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Tipografía · Inter. Interlineados de H4-H6 corregidos (en Figma aún son menores que el tamaño) */
+  --font-family-headings: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-body: var(--font-family-headings);
+  --font-family-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-size-h1: 76px;  --line-height-h1: 92px;
+  --font-size-h2: 60px;  --line-height-h2: 72px;
+  --font-size-h3: 48px;  --line-height-h3: 56px;
+  --font-size-h4: 40px;  --line-height-h4: 48px;
+  --font-size-h5: 32px;  --line-height-h5: 40px;
+  --font-size-h6: 24px;  --line-height-h6: 32px;
+  /* Cuerpo: valores actuales de Figma. design.md 13.1 propone 1,5 (16/24, 20/28, 14/20): sin validar. */
+  --font-size-body-lg: 20px;  --line-height-body-lg: 24px;
+  --font-size-body-md: 16px;  --line-height-body-md: 20px;
+  --font-size-body-sm: 12px;  --line-height-body-sm: 16px;
+  --font-size-caption: 12px;  --line-height-caption: 16px;
+  --font-size-label-md: 14px;  --line-height-label-md: 20px;
+  --font-size-label-sm: 12px;  --line-height-label-sm: 16px;
+
+  /* Elevación */
+  --elevation-1: inset 0 1px 0 color-mix(in srgb, var(--neutral-50) 6%, transparent);  /* tarjetas: un filo de luz arriba */
+  --elevation-2: 0 8px 32px rgb(0 0 0 / 45%);   /* menús, dropdowns, popovers */
+  --elevation-3: 0 24px 64px rgb(0 0 0 / 55%);   /* modales, drawers, toasts */
+  /* Solo en el botón principal: es la única acción que brilla en cada pantalla */
+  --glow-primary: inset 0 1px 0 color-mix(in srgb, var(--white) 45%, transparent), 0 6px 24px color-mix(in srgb, var(--primary-500) 26%, transparent);
+  --blur-scrim: blur(6px);   /* solo detrás de una ventana: separa lo que se puede tocar */
+
+  /* Opacidad, capas y movimiento */
+  --opacity-overlay: 0.6;
+  --opacity-hover-overlay: 0.08;
+  --opacity-skeleton: 0.5;
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --duration-fast: 120ms;   /* hover, foco */
+  --duration-base: 200ms;   /* abrir y cerrar paneles */
+  --duration-slow: 320ms;   /* entradas de página */
+  --easing-out: cubic-bezier(0.2, 0, 0, 1);
+  --easing-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Sin transparencias: el cristal pasa a ser sólido */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface-glass: var(--neutral-900);
+    --surface-glass-hover: var(--neutral-800);
+    --surface-tile: var(--neutral-800);
+    --surface-tile-hover: var(--neutral-700);
+    --surface-well: var(--neutral-950);
+    --surface-float: var(--neutral-800);
+    --surface-panel: var(--neutral-900);
+    --border-glass: var(--neutral-700);
+    --blur-scrim: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
+

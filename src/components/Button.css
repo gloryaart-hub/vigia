@@ -1,0 +1,166 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--border-width-xs) solid transparent;
+  border-radius: var(--radius-round);
+  background: transparent;
+  font-size: var(--font-size-label-md);
+  line-height: var(--line-height-label-md);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-out),
+    border-color var(--duration-fast) var(--easing-out),
+    box-shadow var(--duration-fast) var(--easing-out),
+    color var(--duration-fast) var(--easing-out);
+}
+
+.btn--sm {
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+}
+
+.btn--md {
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-4);
+}
+
+.btn--lg {
+  min-height: var(--control-height-lg);
+  padding: 0 var(--space-5);
+}
+
+.btn svg {
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.btn--sm svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--default {
+  background: var(--gradient-primary) border-box;
+  box-shadow: var(--glow-primary);
+  color: var(--text-primary-on-color);
+}
+
+.btn--default:hover {
+  background: var(--gradient-primary-hover) border-box;
+  color: var(--text-primary-on-color-hover);
+}
+
+.btn--destructive {
+  background: var(--surface-error-default);
+  color: var(--text-error-on-color);
+}
+
+.btn--destructive:hover {
+  background: var(--surface-error-default-hover);
+  color: var(--text-error-on-color-hover);
+}
+
+/* Starts a removal without being the loudest thing on the page: the red fill is kept for confirming it */
+.btn--destructive-quiet {
+  border-color: var(--border-error-default);
+  color: var(--text-error-default);
+}
+
+.btn--destructive-quiet:hover {
+  border-color: var(--border-error-default-hover);
+  background: var(--surface-error-tint);
+  color: var(--text-error-default-hover);
+}
+
+/* Pressed */
+.btn:active:not(:disabled) {
+  scale: 0.98;
+}
+
+/* A filled piece of glass. The edge is only light: the text and the fill make the button */
+.btn--outline {
+  border-color: var(--border-glass-strong);
+  background: var(--surface-tile);
+  box-shadow: var(--elevation-1);
+  color: var(--text-default-heading);
+}
+
+.btn--outline:hover {
+  background: var(--surface-tile-hover);
+  border-color: var(--border-default);
+}
+
+.btn--transparent {
+  color: var(--text-primary-default);
+}
+
+.btn--transparent:hover {
+  color: var(--text-primary-default-hover);
+  background: var(--surface-tile);
+}
+
+.btn--quiet {
+  color: var(--icon-default-heading);
+  background: var(--surface-tile);
+  box-shadow: var(--elevation-1);
+}
+
+.btn--quiet:hover {
+  background: var(--surface-tile-hover);
+}
+
+.btn--icon {
+  padding: 0;
+}
+
+.btn--icon.btn--sm {
+  width: var(--control-height-sm);
+}
+
+.btn--icon.btn--md {
+  width: var(--control-height-md);
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  background: var(--surface-disabled-default);
+  border-color: var(--border-disabled-default);
+  box-shadow: none;
+  color: var(--text-disabled-on-color);
+  cursor: not-allowed;
+}
+
+.btn[aria-busy='true'] {
+  cursor: progress;
+}
+
+.btn__spinner {
+  animation: v-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn__spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .btn--md,
+  .btn--sm {
+    min-height: 44px;
+  }
+
+  .btn--icon {
+    min-width: 44px;
+  }
+}

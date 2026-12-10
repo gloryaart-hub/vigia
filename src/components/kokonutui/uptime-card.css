@@ -1,0 +1,222 @@
+.uptime {
+  user-select: none;
+}
+
+.uptime--bare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.uptime--bare .uptime__row {
+  height: var(--control-height-md);
+}
+
+.uptime__summary {
+  min-height: var(--line-height-body-md);
+  overflow: hidden;
+  color: var(--text-default-caption);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The whole chart is one control: a day is chosen across every row */
+.uptime__chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+  border-radius: var(--radius-lg);
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.uptime__chart:focus-visible {
+  outline: var(--focus-ring-width) solid var(--border-primary-focus);
+  outline-offset: var(--space-2);
+}
+
+.uptime__name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.uptime__name > :first-child {
+  min-width: 0;
+  color: var(--text-default-heading);
+}
+
+.uptime__name > :last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.uptime__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--border-width-sm);
+  height: var(--control-height-sm);
+}
+
+/* The height says the same as the color */
+.uptime__day {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: var(--border-width-sm);
+  transition: opacity var(--duration-fast) var(--easing-out);
+}
+
+.uptime__day--up {
+  height: 68%;
+  background: var(--icon-success-default);
+}
+
+.uptime__day--down {
+  height: 100%;
+  background: var(--icon-error-default);
+}
+
+.uptime__day--glitch {
+  height: 40%;
+  background: var(--icon-warning-default);
+}
+
+.uptime__day--none {
+  height: var(--space-1);
+  background: var(--border-default);
+}
+
+.uptime__row--focused > .uptime__day {
+  opacity: 0.55;
+}
+
+.uptime__row--focused > .uptime__day--lit {
+  opacity: 1;
+}
+
+.uptime__ends {
+  display: flex;
+  justify-content: space-between;
+}
+
+.uptime__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.uptime__key > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.uptime__swatch {
+  display: flex;
+  align-items: flex-end;
+  width: var(--space-1);
+  height: var(--space-4);
+}
+
+/* ---------- The chosen day ---------- */
+
+.uptime__log {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: calc(-1 * var(--space-3));
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-base) var(--easing-out),
+    opacity var(--duration-base) var(--easing-out);
+}
+
+.uptime__log--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.uptime__log-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.uptime__log-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-well);
+  user-select: text;
+}
+
+.uptime__log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.uptime__incident {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.uptime__incident + .uptime__incident {
+  padding-top: var(--space-4);
+  border-top: var(--border-width-xs) solid var(--border-glass);
+}
+
+.uptime__what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.uptime__updates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-left: var(--space-1);
+  border-left: var(--border-width-xs) solid var(--border-default);
+}
+
+.uptime__updates > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr);
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.uptime__updates > li::before {
+  content: '';
+  position: absolute;
+  top: calc((var(--line-height-label-md) - var(--space-2)) / 2);
+  left: calc(-0.5 * var(--space-2) - 0.5 * var(--border-width-xs));
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--icon-default-body);
+}
+
+@container widget (max-width: 420px) {
+  .uptime__summary {
+    min-height: calc(2 * var(--line-height-body-md));
+    white-space: normal;
+  }
+
+  .uptime__row {
+    gap: var(--border-width-xs);
+  }
+}

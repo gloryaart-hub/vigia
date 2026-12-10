@@ -1,0 +1,556 @@
+.cal {
+  container: cal / inline-size;
+  display: flex;
+  border-radius: var(--radius-3xl);
+  background: var(--gradient-glass), var(--surface-glass);
+  overflow: clip;
+}
+
+.cal__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+}
+
+.cal__head,
+.cal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.cal__title {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.cal__nav,
+.cal__arrows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cal__arrows {
+  gap: var(--space-2);
+}
+
+/* ---------- Days ---------- */
+
+.cal__weekdays,
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.cal__weekdays {
+  margin-top: var(--space-2);
+}
+
+.cal__weekdays > span {
+  padding-left: var(--space-2);
+}
+
+.cal__grid {
+  flex: 1;
+  animation: v-reveal var(--duration-base) var(--easing-out);
+}
+
+.cal__grid--month {
+  grid-auto-rows: minmax(120px, 1fr);
+}
+
+.cal__grid--week {
+  grid-auto-rows: minmax(336px, 1fr);
+}
+
+.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3) var(--space-2);
+  border: var(--border-width-xs) solid transparent;
+  border-radius: var(--radius-2xl);
+  background: var(--gradient-glass), var(--surface-tile);
+  color: var(--text-default-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-out),
+    border-color var(--duration-fast) var(--easing-out);
+}
+
+.cal__grid--week .day {
+  justify-content: flex-start;
+  gap: var(--space-4);
+}
+
+.day:hover {
+  border-color: var(--border-glass-strong);
+  background: var(--gradient-glass), var(--surface-tile-hover);
+}
+
+.day__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.day__number {
+  color: var(--text-default-heading);
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.day--past .day__number {
+  color: var(--text-default-caption);
+}
+
+/* Days of another month, or from before we started watching */
+.day--outside,
+.day--outside:hover {
+  background: var(--pattern-hatch);
+}
+
+.day--outside .day__number {
+  color: var(--text-default-caption);
+}
+
+/* Today is lit from above */
+.day--today,
+.day--today:hover {
+  border-color: transparent;
+  background: var(--gradient-today) border-box;
+}
+
+.day--today .day__number {
+  color: var(--text-primary-on-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.day__today {
+  overflow: hidden;
+  color: var(--text-primary-on-color);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* The chosen day */
+.day[aria-pressed='true'] {
+  border: var(--border-width-xs) dashed var(--border-primary-default);
+  background: var(--gradient-glass), var(--surface-primary-tint);
+}
+
+.day--today[aria-pressed='true'] {
+  border: var(--border-width-xs) dashed var(--border-on-color);
+  background: var(--gradient-today) border-box;
+}
+
+.day__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--border-width-sm);
+  min-width: 0;
+}
+
+.cal__grid--week .day__lines {
+  gap: var(--space-3);
+}
+
+.day__line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+}
+
+.cal__grid--week .day__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-2);
+}
+
+.day__line svg {
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  stroke-width: 2.5;
+}
+
+.cal__grid--week .day__line svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.day__what {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-default-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal__grid--week .day__what {
+  color: var(--text-default-heading);
+  font-weight: var(--font-weight-medium);
+  white-space: normal;
+}
+
+.day__site {
+  grid-column: 1 / -1;
+  margin: var(--space-1) calc(-1 * var(--space-1)) 0 0;
+  color: var(--text-default-caption);
+  font-weight: var(--font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+.day.day--today .day__what,
+.day--today .day__site,
+.day--today .day__more {
+  color: var(--text-default-heading);
+}
+
+.day__line--auto .day__what {
+  color: var(--text-default-caption);
+}
+
+.day__more {
+  color: var(--text-default-caption);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+}
+
+/* ---------- The chosen day ---------- */
+
+.cal__panel {
+  position: relative;
+  flex: none;
+  width: 288px;
+  border-left: var(--border-width-xs) solid var(--border-glass);
+  background: var(--surface-well);
+}
+
+/* The days decide the height; a long list scrolls here */
+.cal__panel-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  animation: v-reveal var(--duration-base) var(--easing-out);
+}
+
+.cal__panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+}
+
+.cal__panel-head h3 {
+  color: var(--text-default-heading);
+  font-weight: var(--font-weight-bold);
+}
+
+.cal__slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cal__time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-left: var(--space-1);
+  color: var(--text-default-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal__time::after {
+  content: '';
+  flex: 1;
+  height: var(--border-width-xs);
+  background: var(--border-glass);
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3);
+  /* No edge until hover: then its color says which kind it is */
+  border: var(--border-width-xs) solid transparent;
+  border-radius: var(--radius-2xl);
+  background: var(--gradient-glass), var(--surface-tile);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-out),
+    border-color var(--duration-fast) var(--easing-out);
+}
+
+.event:hover {
+  border-color: var(--tone);
+  background: var(--gradient-glass), var(--surface-tile-hover);
+}
+
+.event__bar {
+  height: var(--border-width-md);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-round);
+  background: var(--tone);
+}
+
+.event--auto .event__bar {
+  height: 0;
+  border-top: var(--border-width-sm) dashed var(--tone);
+  border-radius: 0;
+  background: none;
+}
+
+.event__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.event__title svg {
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.event__site {
+  overflow-wrap: anywhere;
+}
+
+.event__when,
+.event__who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: var(--border-width-xs) solid var(--border-glass);
+  color: var(--text-default-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.event__who {
+  margin-top: 0;
+  padding-top: var(--space-1);
+  border-top: 0;
+}
+
+.event__when svg {
+  flex: none;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--icon-default-placeholder);
+}
+
+.event__length {
+  margin-left: auto;
+  color: var(--text-default-caption);
+  white-space: nowrap;
+}
+
+.event .avatars {
+  --ring: var(--surface-page);
+}
+
+.cal__nothing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-3);
+  border-radius: var(--radius-2xl);
+  background: var(--pattern-hatch);
+  text-align: center;
+}
+
+.cal__nothing svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  margin-bottom: var(--space-2);
+  color: var(--icon-default-body);
+}
+
+/* ---------- Filters and meaning ---------- */
+
+.cal__foot {
+  margin-top: var(--space-2);
+}
+
+.cal__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cal__summary {
+  color: var(--text-default-body);
+}
+
+.cal__key {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-1) 0;
+}
+
+.cal__key > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-default-caption);
+}
+
+.cal__key > li::before {
+  content: '';
+  width: var(--border-width-md);
+  height: var(--space-3);
+  border-radius: var(--radius-round);
+  background: var(--tone);
+}
+
+.cal__key > li.cal__key-auto::before {
+  width: 0;
+  border-left: var(--border-width-sm) dashed var(--icon-default-body);
+  border-radius: 0;
+  background: none;
+}
+
+/* ---------- Less room ---------- */
+
+/* The chosen day goes below */
+@container cal (max-width: 900px) {
+  .cal__main {
+    padding: var(--space-4);
+  }
+
+  .cal__panel {
+    width: auto;
+    border-left: 0;
+    border-top: var(--border-width-xs) solid var(--border-glass);
+  }
+
+  .cal__panel-inner {
+    position: static;
+  }
+
+  .cal__nothing {
+    flex: none;
+  }
+
+  .cal__key {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+}
+/* `.cal` becomes a column on narrow pages: a container can't style itself */
+@container page (max-width: 900px) {
+  .cal {
+    flex-direction: column;
+  }
+}
+
+/* On a phone, each event is only its icon. The names are in the list below */
+@container cal (max-width: 620px) {
+  .cal__weekdays,
+  .cal__grid {
+    gap: var(--space-1);
+  }
+
+  .cal__weekdays > span {
+    padding: 0;
+    text-align: center;
+  }
+
+  .cal__grid--month,
+  .cal__grid--week {
+    grid-auto-rows: minmax(64px, auto);
+  }
+
+  .day {
+    align-items: center;
+    padding: var(--space-2) var(--space-1);
+    border-radius: var(--radius-xl);
+  }
+
+  .day__today,
+  .day__what,
+  .day__site,
+  .day__more {
+    display: none;
+  }
+
+  .day__number {
+    font-size: var(--font-size-label-md);
+    line-height: var(--line-height-label-md);
+  }
+
+  .day__lines,
+  .cal__grid--week .day__lines {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--border-width-sm);
+  }
+
+  /* The arrows next to the month, the rest below */
+  .cal__nav {
+    display: contents;
+  }
+
+  .cal__title {
+    flex-basis: calc(100% - 128px);
+  }
+
+  .cal__arrows {
+    order: 1;
+  }
+
+  .cal__nav > .btn,
+  .cal__nav > .button-group {
+    order: 2;
+  }
+
+  .cal__grid--week .day__line svg {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal__grid,
+  .cal__panel-inner {
+    animation: none;
+  }
+}

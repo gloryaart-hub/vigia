@@ -1,0 +1,208 @@
+/* Layout sizes that have no token in the design system. Only for page structure. */
+:root {
+  --layout-sidebar: 360px;
+  --layout-form: 400px;
+  --layout-content: 720px;
+  --layout-menu: 272px;
+  --layout-rail: 104px;
+  --layout-app: 1360px;
+  --layout-showcase: 480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Everything is drawn over the light of the background */
+#root {
+  position: relative;
+  isolation: isolate;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page-secondary);
+  color: var(--text-default-body);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--text-primary-default);
+  scrollbar-color: var(--border-default) transparent;
+}
+
+::selection {
+  background: var(--surface-primary-default-subtle);
+  color: var(--text-default-heading);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+h1:focus {
+  outline: none;
+}
+
+/* Text styles from docs/design.md section 4 and 13.1 */
+.t-h5 {
+  font-family: var(--font-family-headings);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-default-heading);
+  text-wrap: balance;
+}
+
+.t-h4 {
+  font-family: var(--font-family-headings);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--text-default-heading);
+  text-wrap: balance;
+}
+
+.t-h6 {
+  font-family: var(--font-family-headings);
+  font-size: var(--font-size-h6);
+  line-height: var(--line-height-h6);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-default-heading);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.t-body-lg {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body-lg);
+}
+
+.t-body {
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+}
+
+.t-strong {
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-default-heading);
+}
+
+.t-label {
+  font-size: var(--font-size-label-md);
+  line-height: var(--line-height-label-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-default-heading);
+}
+
+.t-caption {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--text-default-caption);
+}
+
+.c-caption {
+  color: var(--text-default-caption);
+}
+
+.measure {
+  max-width: 60ch;
+}
+
+.wrap-any {
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Shared focus ring: 2 px, 2 px away */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--border-primary-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@keyframes v-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes v-reveal {
+  from {
+    opacity: 0.4;
+    translate: 0 var(--space-1);
+  }
+}
+
+@keyframes v-pulse {
+  50% {
+    opacity: var(--opacity-skeleton);
+  }
+}
+
+@keyframes v-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* Blocks of a page come up one after the other */
+@keyframes v-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-5);
+  }
+}

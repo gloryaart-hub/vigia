@@ -1,0 +1,104 @@
+.splash {
+  position: fixed;
+  z-index: var(--z-overlay);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  background:
+    radial-gradient(40% 46% at 50% 46%, var(--light-primary), transparent 72%),
+    var(--surface-page-secondary);
+}
+
+.splash--leaving {
+  animation: v-splash-out var(--duration-slow) var(--easing-in) forwards;
+}
+
+.splash--leaving .splash__icon {
+  animation: v-splash-icon-out var(--duration-slow) var(--easing-in) forwards;
+}
+
+@keyframes v-splash-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes v-splash-icon-out {
+  to {
+    scale: 1.6;
+  }
+}
+
+.splash__icon {
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+}
+
+/* The four arrows open and close, like an eye */
+.splash__icon .logo-icon__arrow {
+  animation: v-look 0.95s cubic-bezier(0.45, 0, 0.2, 1) infinite alternate both;
+}
+
+.splash__icon .logo-icon__arrow--top {
+  --to: 0 -14px;
+}
+
+.splash__icon .logo-icon__arrow--right {
+  --to: 14px 0;
+}
+
+.splash__icon .logo-icon__arrow--bottom {
+  --to: 0 14px;
+}
+
+.splash__icon .logo-icon__arrow--left {
+  --to: -14px 0;
+}
+
+@keyframes v-look {
+  to {
+    translate: var(--to);
+  }
+}
+
+.splash__step {
+  color: var(--text-default-caption);
+  animation: v-rise var(--duration-slow) var(--easing-out);
+}
+
+.splash__bar {
+  width: 200px;
+  height: var(--border-width-md);
+  overflow: hidden;
+  border-radius: var(--radius-round);
+  background: var(--surface-tile-hover);
+}
+
+.splash__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-primary);
+  transform-origin: left;
+  animation: v-fill 1.9s cubic-bezier(0.3, 0, 0.3, 1) forwards;
+}
+
+@keyframes v-fill {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__icon .logo-icon__arrow,
+  .splash__step,
+  .splash__bar > span,
+  .splash--leaving,
+  .splash--leaving .splash__icon {
+    animation: none;
+  }
+}

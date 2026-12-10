@@ -1,0 +1,55 @@
+.ambient {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(78% 74% at 84% 112%, var(--light-primary), transparent 74%),
+    radial-gradient(52% 52% at 4% -12%, var(--light-primary-soft), transparent 74%),
+    var(--surface-page-secondary);
+}
+
+/* Light that comes out between the arrows */
+.ambient__beams {
+  position: absolute;
+  right: calc(-0.34 * var(--size));
+  bottom: calc(-0.52 * var(--size));
+  --size: max(1280px, 104vw);
+  width: var(--size);
+  height: var(--size);
+  fill: var(--light-beam);
+  mask-image: radial-gradient(closest-side, black 20%, transparent 96%);
+}
+
+.ambient__alert {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(52% 40% at 74% -8%, var(--light-error), transparent 74%);
+  opacity: 0;
+  transition: opacity 1.2s var(--easing-out);
+}
+
+.ambient--alert .ambient__alert {
+  opacity: 1;
+}
+
+/* On a phone the light needs to be wider than the screen */
+@media (max-width: 767px) {
+  .ambient {
+    background:
+      radial-gradient(160% 46% at 80% 106%, var(--light-primary), transparent 74%),
+      radial-gradient(140% 34% at 0% -8%, var(--light-primary-soft), transparent 74%),
+      var(--surface-page-secondary);
+  }
+
+  .ambient__alert {
+    background: radial-gradient(140% 30% at 80% -6%, var(--light-error), transparent 74%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient__alert {
+    transition: none;
+  }
+}

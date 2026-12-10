@@ -1,0 +1,21 @@
+.logo {
+  display: block;
+  width: auto;
+}
+
+.logo--sm {
+  height: calc(var(--icon-size-lg) + var(--space-1));
+}
+
+.logo--md {
+  height: var(--control-height-md);
+}
+
+.logo--lg {
+  height: var(--control-height-lg);
+}
+
+.logo-icon {
+  display: block;
+  fill: var(--icon-primary-default);
+}

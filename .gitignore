@@ -1,0 +1,9 @@
+node_modules
+dist
+.vite
+*.tsbuildinfo
+
+# Local tooling: agent settings, design-tool scripts and their captures
+.claude/
+.impeccable/
+tools/

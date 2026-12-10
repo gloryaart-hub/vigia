@@ -1,0 +1,212 @@
+/* Pieces used by the setup and by the app */
+
+.link {
+  color: var(--text-primary-default);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-xs);
+  text-underline-offset: var(--space-1);
+  border-radius: var(--radius-md);
+  transition: color var(--duration-fast) var(--easing-out);
+}
+
+.link:hover {
+  color: var(--text-primary-default-hover);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.group__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.box {
+  padding: var(--space-5);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-tile);
+}
+
+.field-short {
+  max-width: 320px;
+}
+
+.always {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.always svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* ---------- Addresses ---------- */
+
+.add-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-tile);
+}
+
+.add-list > li + li {
+  border-top: var(--border-width-xs) solid var(--border-glass);
+}
+
+.add-list__button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-none);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-out);
+}
+
+.add-list > li:first-child > .add-list__button {
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-2xl);
+}
+
+.add-list > li:last-child > .add-list__button {
+  border-end-start-radius: var(--radius-xl);
+  border-end-end-radius: var(--radius-2xl);
+}
+
+.add-list__button:hover {
+  background: var(--surface-tile-hover);
+}
+
+.add-list__button svg {
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  color: var(--icon-default-heading);
+}
+
+.add-list__button svg:last-child {
+  color: var(--icon-primary-default);
+}
+
+.add-list__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.extra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+  animation: v-reveal var(--duration-base) var(--easing-out);
+}
+
+/* Lines the button up with the box, below the label */
+.extra__remove {
+  margin-top: calc(var(--line-height-label-md) + var(--space-2) + (var(--control-height-lg) - var(--control-height-md)) / 2);
+}
+
+/* ---------- Who gets what ---------- */
+
+.assign {
+  container: assign / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.assign__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+}
+
+.assign__what {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.assign__what svg {
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  color: var(--icon-default-heading);
+}
+
+.assign__same {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height-lg);
+}
+
+.assign__same > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.quiet > .dropdown {
+  width: 160px;
+}
+
+@container assign (max-width: 520px) {
+  .assign__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A field with a button on its right, lined up with the box */
+.with-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.with-button > .btn {
+  margin-top: calc(var(--line-height-label-md) + var(--space-2));
+}
+
+@media (max-width: 479px) {
+  .with-button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .with-button > .btn {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,117 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height-lg);
+  padding-right: var(--space-2);
+  border: var(--border-width-xs) solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-well);
+  overflow: clip;
+  overflow-clip-margin: var(--space-1);
+  transition: border-color var(--duration-fast) var(--easing-out);
+}
+
+.field__box:hover {
+  border-color: var(--border-primary-default-hover);
+}
+
+.field__box:has(.field__input:focus-visible) {
+  border-color: var(--border-primary-default);
+  outline: var(--focus-ring-width) solid var(--border-primary-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.field__box--error,
+.field__box--error:hover {
+  border-color: var(--border-error-default-hover);
+}
+
+.field__box--error:has(.field__input:focus-visible) {
+  border-color: var(--border-error-default);
+  outline-color: var(--border-error-focus);
+}
+
+.field__box--disabled,
+.field__box--disabled:hover {
+  background: var(--surface-disabled-default);
+  border-color: var(--border-disabled-default);
+}
+
+.field__prefix {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-right: var(--border-width-xs) solid var(--border-default-subtle);
+  color: var(--text-default-caption);
+}
+
+.field__input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--text-default-heading);
+  border-radius: var(--radius-2xl);
+}
+
+.field__input:focus,
+.field__input:focus-visible {
+  outline: none;
+}
+
+.field__input::placeholder {
+  color: var(--text-default-placeholder);
+  opacity: 1;
+}
+
+.field__input:disabled {
+  color: var(--text-disabled-on-color);
+  cursor: not-allowed;
+}
+
+/* Keep the dark field when the browser fills it in */
+.field__input:autofill {
+  -webkit-text-fill-color: var(--text-default-heading);
+  box-shadow: inset 0 0 0 100px var(--surface-page-secondary);
+}
+
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--text-default-caption);
+}
+
+.hint svg {
+  flex: none;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.hint--error {
+  color: var(--text-error-default);
+}
+
+.hint--error svg {
+  color: var(--icon-error-default);
+}
+
+.hint--success {
+  color: var(--text-success-default);
+}
+
+.hint--success svg {
+  color: var(--icon-success-default);
+}

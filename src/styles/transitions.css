@@ -1,0 +1,167 @@
+/* ---------- Moving between pages ----------
+   --nav-x / --nav-y: where the new page comes from. The old one leaves the other way. */
+
+:root {
+  --nav-x: 0px;
+  --nav-y: 0px;
+}
+
+[data-nav='down'] {
+  --nav-y: var(--space-8);
+}
+
+[data-nav='up'] {
+  --nav-y: calc(-1 * var(--space-8));
+}
+
+[data-nav='in'],
+[data-nav='tab-next'] {
+  --nav-x: var(--space-8);
+}
+
+[data-nav='out'],
+[data-nav='tab-previous'] {
+  --nav-x: calc(-1 * var(--space-8));
+}
+
+.app__main {
+  view-transition-name: page;
+}
+
+/* The loading screen covers the whole app. Named parts would be drawn over it. */
+.app--loading {
+  visibility: hidden;
+}
+
+.app--loading,
+.app--loading * {
+  view-transition-name: none !important;
+}
+
+.tabs {
+  view-transition-name: tabs;
+}
+
+.page:has(> .tabs) > .page__head {
+  view-transition-name: page-head;
+}
+
+.menu__item > *,
+.tabs__name {
+  view-transition-class: over-mark;
+}
+
+::view-transition-group(.over-mark) {
+  z-index: 1;
+}
+
+/* The mark of the current item slides from one to the next */
+.menu__item[aria-current='page']::before {
+  view-transition-name: menu-mark;
+}
+
+.tabs__item[aria-current='page']::after {
+  view-transition-name: tab-mark;
+}
+
+/* The name of a website travels from the list to its page */
+.page__title--site {
+  view-transition-name: site-title;
+  width: fit-content;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--easing-out);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+}
+
+::view-transition-old(page) {
+  animation: v-page-out var(--duration-base) var(--easing-in) both;
+}
+
+::view-transition-new(page) {
+  animation: v-page-in var(--duration-slow) var(--easing-out) both;
+}
+
+/* Between tabs the heading and the tabs stay where they are */
+[data-nav='tab-next']::view-transition-old(page-head),
+[data-nav='tab-previous']::view-transition-old(page-head),
+[data-nav='tab-next']::view-transition-old(tabs),
+[data-nav='tab-previous']::view-transition-old(tabs) {
+  display: none;
+}
+
+[data-nav='tab-next']::view-transition-new(page-head),
+[data-nav='tab-previous']::view-transition-new(page-head),
+[data-nav='tab-next']::view-transition-new(tabs),
+[data-nav='tab-previous']::view-transition-new(tabs) {
+  animation: none;
+}
+
+[data-nav='down']::view-transition-old(page-head),
+[data-nav='up']::view-transition-old(page-head),
+[data-nav='down']::view-transition-old(tabs),
+[data-nav='up']::view-transition-old(tabs) {
+  animation: v-page-out var(--duration-base) var(--easing-in) both;
+}
+
+[data-nav='down']::view-transition-new(page-head),
+[data-nav='up']::view-transition-new(page-head),
+[data-nav='down']::view-transition-new(tabs),
+[data-nav='up']::view-transition-new(tabs) {
+  animation: v-page-in var(--duration-slow) var(--easing-out) both;
+}
+
+::view-transition-old(menu-mark),
+::view-transition-old(tab-mark) {
+  display: none;
+}
+
+::view-transition-new(menu-mark),
+::view-transition-new(tab-mark) {
+  animation: none;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes v-page-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--nav-x) * -0.5) calc(var(--nav-y) * -0.5);
+  }
+}
+
+@keyframes v-page-in {
+  from {
+    opacity: 0;
+    translate: var(--nav-x) var(--nav-y);
+  }
+}
+
+/* Blocks of the new page arrive one after the other */
+.page > :not(.page__head, .tabs) {
+  animation: v-rise var(--duration-slow) var(--easing-out) backwards;
+}
+
+.page > :nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.page > :nth-child(4) {
+  animation-delay: 120ms;
+}
+
+.page > :nth-child(n + 5) {
+  animation-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page > :not(.page__head, .tabs) {
+    animation: none;
+  }
+}

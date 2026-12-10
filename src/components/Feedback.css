@@ -1,0 +1,213 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width-xs) solid;
+  border-radius: var(--radius-2xl);
+}
+
+.alert > svg {
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.alert__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--text-default-body);
+}
+
+.alert--information {
+  background: var(--surface-information-default-subtle);
+  border-color: var(--border-information-default-subtle);
+}
+
+.alert--information > svg {
+  color: var(--icon-information-on-subtle);
+}
+
+.alert--success {
+  background: var(--surface-success-default-subtle);
+  border-color: var(--border-success-default-subtle);
+}
+
+.alert--success > svg {
+  color: var(--icon-success-on-subtle);
+}
+
+.alert--warning {
+  background: var(--surface-warning-default-subtle);
+  border-color: var(--border-warning-default-subtle);
+}
+
+.alert--warning > svg {
+  color: var(--icon-warning-on-subtle);
+}
+
+.alert--error {
+  background: var(--surface-error-default-subtle);
+  border-color: var(--border-error-default-subtle);
+}
+
+.alert--error > svg {
+  color: var(--icon-error-on-subtle);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-label-md);
+  line-height: var(--line-height-label-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-default-heading);
+  white-space: nowrap;
+}
+
+.status__dot {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-round);
+  background: currentColor;
+  color: var(--icon-default-body);
+  margin-inline: var(--space-1);
+}
+
+.status--success .status__dot {
+  color: var(--icon-success-default);
+}
+
+.status--warning .status__dot {
+  color: var(--icon-warning-default);
+}
+
+.status--error .status__dot {
+  color: var(--icon-error-default);
+}
+
+.status--information .status__dot {
+  color: var(--icon-information-default);
+}
+
+.avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius-round);
+  background: var(--surface-primary-default-subtle);
+  color: var(--text-default-heading);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.avatar--sm {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.avatar--md {
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+}
+
+.avatar {
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatars {
+  --ring: var(--surface-page);
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+
+/* The ring separates each photo from the one behind */
+.avatars .avatar {
+  box-shadow: 0 0 0 var(--border-width-sm) var(--ring);
+}
+
+.avatars .avatar + .avatar {
+  margin-left: calc(var(--space-2) * -1);
+}
+
+.avatar--more {
+  background: var(--surface-default-hover);
+}
+
+.toast-area {
+  position: fixed;
+  z-index: var(--z-toast);
+  right: var(--space-5);
+  bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: calc(100vw - 2 * var(--space-4));
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 400px;
+  max-width: 100%;
+  padding: var(--space-4);
+  border: var(--border-width-xs) solid var(--border-glass-strong);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-float);
+  box-shadow: var(--elevation-3);
+  animation: v-reveal var(--duration-base) var(--easing-out);
+}
+
+.toast .btn--quiet:hover {
+  background: var(--surface-default-hover);
+}
+
+.toast__icon {
+  flex: none;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.toast--error .toast__icon {
+  color: var(--icon-error-default);
+}
+
+.toast--success .toast__icon {
+  color: var(--icon-success-default);
+}
+
+.toast--warning .toast__icon {
+  color: var(--icon-warning-default);
+}
+
+.toast--information .toast__icon {
+  color: var(--icon-information-default);
+}
+
+.toast__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.divider {
+  width: 100%;
+  height: var(--border-width-xs);
+  margin: 0;
+  border: 0;
+  background: var(--border-glass);
+}
